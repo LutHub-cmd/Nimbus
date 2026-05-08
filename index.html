@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nimbus</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="script.js"></script>
+
+    <!-- Google Fonts : on importe deux depuis internet-->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet" />
+</head>
+
+<body>
+    <div class="container">
+        <h1>Nimbus</h1>
+
+        <!-- Barre de recherche -->
+        <div class="search-bar">
+            <!--
+        id="city-input"  → permet à JS de retrouver cet élément
+        placeholder      → texte indicatif grisé dans le champ
+      -->
+            <input type="text" id="city-input" placeholder="Entrez une ville... (ex: Paris)" autocomplete="off" />
+            <!--
+        onclick="searchWeather()" → appelle notre fonction JS au clic
+      -->
+            <button onclick="searchWeather()">🔍 Chercher</button>
+        </div>
+
+        <!-- Message affiché pendant le chargement -->
+        <p class="loading-msg" id="loading-msg">⏳ Chargement...</p>
+
+        <!-- Message d'erreur (ville introuvable, etc.) -->
+        <p class="error-msg" id="error-msg">❌ Ville introuvable. Vérifiez l'orthographe.</p>
+
+        <!-- Carte météo (masquée jusqu'à réception des données) -->
+        <div class="weather-card" id="weather-card">
+
+            <!-- En-tête : Nom de la ville + code pays -->
+            <div class="card-header">
+                <span class="city-name" id="city-name">Paris</span>
+                <span class="country-code" id="country-code">FR</span>
+            </div>
+
+            <!-- Bloc principal : icône + température -->
+            <div class="weather-main">
+                <!-- Emoji ou icône météo -->
+                <div class="weather-icon" id="weather-icon">⛅</div>
+                <!-- Température avec l'unité en exposant -->
+                <div class="temperature">
+                    <span id="temperature">22</span><sup>°C</sup>
+                </div>
+            </div>
+
+            <!-- Description courte de la météo -->
+            <p class="weather-desc" id="weather-desc">Partiellement nuageux</p>
+
+            <hr class="divider" />
+
+            <!-- Grille de détails supplémentaires -->
+            <div class="details-grid">
+
+                <div class="detail-item">
+                    <div class="detail-label">Ressenti</div>
+                    <div class="detail-value" id="feels-like">-- °C</div>
+                </div>
+
+                <div class="detail-item">
+                    <div class="detail-label">Humidité</div>
+                    <div class="detail-value" id="humidity">-- %</div>
+                </div>
+
+                <div class="detail-item">
+                    <div class="detail-label">Vent</div>
+                    <div class="detail-value" id="wind">-- km/h</div>
+                </div>
+
+                <div class="detail-item">
+                    <div class="detail-label">Pression</div>
+                    <div class="detail-value" id="pressure">-- hPa</div>
+                </div>
+
+            </div>
+        </div><!-- fin .weather-card -->
+
+    </div><!-- fin .container -->
+
+
+    </div>
+</body>
+
+</html>

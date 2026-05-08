@@ -1,0 +1,222 @@
+/* --- Variables globales : couleurs & espacement réutilisables ---*/ 
+:root {
+    --bg: #0d1117;           /* Fond principal très sombre */
+    --card: #161b22;         /* Fond de la carte météo */
+    --border: #30363d;       /* Couleur des bordures */
+      --accent: #58a6ff;       /* Bleu clair pour les accents */
+      --accent2: #f78166;      /* Orange/rouge pour les détails chauds */
+      --text: #e6edf3;         /* Texte principal (blanc cassé) */
+      --muted: #8b949e;        /* Texte secondaire (gris) */
+      --radius: 16px;          /* Rayon des coins arrondis */
+}
+
+/* --- Reset : supprime les marges /paddings par défaut du navigateur --- */
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing: border-box; /* Les paddings n'agrandissent pas la largeur de la boîte*/
+}
+
+/* --- Mise en plage globale de la plage --- */
+
+body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      /* Flexbox : centre horizontalement ET verticalement le contenu */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    
+    /* ---- Conteneur principal (limite la largeur sur grands écrans) ---- */
+    .container {
+      width: 100%;
+      max-width: 480px;
+    }
+
+    /* ---- Titre de l'app ---- */
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: 2rem;
+      letter-spacing: -0.5px;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    /* Le span coloré dans le titre */
+    h1 span {
+      color: var(--accent);
+    }
+
+    /* ---- Barre de recherche (input + bouton) ---- */
+    .search-bar {
+      display: flex;
+      gap: 8px;              /* Espace entre l'input et le bouton */
+      margin-bottom: 24px;
+    }
+
+    /* ---- Barre de recherche (input + bouton) ---- */
+    .search-bar {
+      display: flex;
+      gap: 8px;              /* Espace entre l'input et le bouton */
+      margin-bottom: 24px;
+    }
+ 
+    /* Champ texte pour saisir la ville */
+    .search-bar input {
+      flex: 1;               /* Prend tout l'espace disponible */
+      padding: 12px 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text);
+      font-size: 1rem;
+      font-family: 'DM Sans', sans-serif;
+      outline: none;
+      transition: border-color 0.2s; /* Animation fluide au focus */
+    }
+ 
+    /* Effet visuel quand l'input est actif (focus) */
+    .search-bar input:focus {
+      border-color: var(--accent);
+    }
+ 
+    /* Bouton "Rechercher" */
+    .search-bar button {
+      padding: 12px 20px;
+      background: var(--accent);
+      color: #0d1117;
+      border: none;
+      border-radius: var(--radius);
+      font-size: 1rem;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      cursor: pointer;       /* Le curseur devient une main au survol */
+      transition: opacity 0.2s;
+    }
+ 
+    .search-bar button:hover {
+      opacity: 0.85;
+    }
+ 
+    /* ---- Carte de résultat météo ---- */
+    .weather-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      /* Caché par défaut, affiché en JS quand on a des données */
+      display: none;
+    }
+ 
+    /* En-tête de la carte : ville + pays */
+    .card-header {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+ 
+    .city-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.6rem;
+    }
+ 
+    .country-code {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+ 
+    /* Bloc principal : icône + température ---- */
+    .weather-main {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+ 
+    /* L'emoji météo affiché en grand */
+    .weather-icon {
+      font-size: 4rem;
+      line-height: 1;
+    }
+ 
+    /* La température en très grand */
+    .temperature {
+      font-family: 'Syne', sans-serif;
+      font-size: 3.5rem;
+      font-weight: 800;
+      letter-spacing: -2px;
+    }
+ 
+    /* Unité °C plus petite */
+    .temperature sup {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+ 
+    /* Description textuelle (ex: "ciel dégagé") */
+    .weather-desc {
+      color: var(--muted);
+      font-size: 1rem;
+      text-transform: capitalize;
+      margin-bottom: 20px;
+    }
+ 
+    /* Séparateur horizontal ---- */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 20px 0;
+    }
+ 
+    /* Grille pour les détails supplémentaires ---- */
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr; /* 2 colonnes égales */
+      gap: 12px;
+    }
+ 
+    /* Chaque case de détail */
+    .detail-item {
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 12px;
+    }
+ 
+    .detail-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+ 
+    .detail-value {
+      font-size: 1.1rem;
+      font-weight: 500;
+    }
+ 
+    /* ---- Message d'erreur ---- */
+    .error-msg {
+      display: none;           /* Caché par défaut */
+      color: var(--accent2);
+      text-align: center;
+      padding: 12px;
+      font-size: 0.9rem;
+    }
+ 
+    /* ---- Message de chargement ---- */
+    .loading-msg {
+      display: none;
+      color: var(--muted);
+      text-align: center;
+      padding: 12px;
+      font-size: 0.9rem;
+    }
